@@ -1,28 +1,41 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="fr">
 <head>
+    <meta charset="UTF-8">
+    <title>Connexion</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
-
-    <div class="center-form">
-
-        <div class="login-box">
-
-            <h2>Connexion</h2>
-
-            <form method="POST">
-                <input type="text" name="email" placeholder="Email"><br>
-                <input type="password" name="password" placeholder="Mot de passe"><br>
-                <button type="submit">Se connecter</button>
-            </form>
-
-        </div>
-
+    <header>
+        <h1><a href="/">Magasin Informatique</a></h1>
+        <nav>
+            <a href="{{ url_for('produits') }}">Produits</a>
+            <a href="{{ url_for('login') }}">Connexion</a>
+        </nav>
+    </header>
+    <div class="container" style="max-width: 400px; margin-top: 80px;">
+        <h2>Connexion</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <form method="POST">
+            <div style="margin-bottom: 15px;">
+                <label for="email">Adresse email :</label>
+                <input type="email" id="email" name="email" required style="width: 100%; padding: 8px; margin-top: 5px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label for="password">Mot de passe :</label>
+                <input type="password" id="password" name="password" required style="width: 100%; padding: 8px; margin-top: 5px;">
+            </div>
+            <button type="submit" style="width: 100%;">Se connecter</button>
+        </form>
+        <p style="margin-top: 15px; font-size: 0.9em; text-align: center; color: #666;">
+            Identifiant Admin de test : admin@magasin.com / admin123
+        </p>
     </div>
-
 </body>
-
 </html>

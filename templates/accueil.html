@@ -1,24 +1,53 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="fr">
 <head>
+    <meta charset="UTF-8">
+    <title>Magasin Informatique - Accueil</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+<!-- Application de l'image de fond et d'une couleur sombre de secours en cas de chargement lent -->
+<body style="background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('{{ url_for('static', filename='fond.jpg') }}'); background-color: #1a252f; background-size: cover; background-position: center; background-repeat: no-repeat; min-height: 100vh; margin: 0; display: flex; flex-direction: column; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
-<body class="accueil">
+    <!-- Barre de navigation avec fond semi-transparent -->
+    <header style="background: rgba(0, 0, 0, 0.5); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; color: white;">
+        <h1 style="margin: 0; font-size: 1.8em;"><a href="/" style="color: white; text-decoration: none; font-weight: bold;">Magasin Informatique</a></h1>
+        <nav style="display: flex; align-items: center;">
+            <a href="{{ url_for('produits') }}" style="color: white; text-decoration: none; margin-left: 20px;">Boutique</a>
+            
+            {% if 'user_id' in session %}
+                {% if session['role'] == 'admin' %}
+                    <a href="{{ url_for('admin') }}" style="color: white; text-decoration: none; margin-left: 20px;">Console Admin</a>
+                {% else %}
+                    <a href="{{ url_for('client_space') }}" style="color: white; text-decoration: none; margin-left: 20px;">Mon Espace</a>
+                    
+                    <!-- Affichage dynamique du panier et du nombre d'articles sélectionnés -->
+                    <a href="{{ url_for('commander') }}" style="color: #18bc9c; font-weight: bold; text-decoration: none; margin-left: 20px; display: flex; align-items: center;">
+                        🛒 Mon Panier
+                        {% if session.get('panier') and session['panier']|length > 0 %}
+                            <span style="background-color: #e74c3c; color: white; border-radius: 50%; padding: 2px 8px; font-size: 0.8em; margin-left: 6px; font-weight: bold;">
+                                {{ session['panier']|length }}
+                            </span>
+                        {% endif %}
+                    </a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}" style="color: white; text-decoration: none; margin-left: 20px;">Déconnexion</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" style="color: white; text-decoration: none; margin-left: 20px;">Connexion</a>
+                <a href="{{ url_for('register') }}" style="color: white; text-decoration: none; margin-left: 20px; background-color: #18bc9c; padding: 8px 15px; border-radius: 4px; font-weight: bold;">S'enregistrer</a>
+            {% endif %}
+        </nav>
+    </header>
 
-    <div class="overlay">
-
-        <h1 style="color:white; font-size:40px;">
-            Bienvenue dans le magasin informatique
-        </h1>
-
-        <a href="/login" style="font-size:20px;">
-            Se connecter
-        </a>
-
+    <!-- Zone centrale de bienvenue -->
+    <div style="text-align: center; width: 100%; flex-grow: 1; display: flex; align-items: center; justify-content: center;">
+        <div style="background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(5px); padding: 50px 30px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.15); max-width: 650px; margin: 0 20px; color: white; box-shadow: 0 8px 32px rgba(0,0,0,0.3);">
+            <h2 style="font-size: 2.2em; margin-bottom: 15px; font-weight: 600; letter-spacing: 0.5px;">Bienvenue sur notre Boutique Informatique</h2>
+            <p style="font-size: 1.15em; color: #ecf0f1; line-height: 1.6; margin-bottom: 30px;">Composants, ordinateurs et accessoires haut de gamme à votre portée.</p>
+            <a href="{{ url_for('produits') }}" class="btn" style="background-color: #18bc9c; padding: 14px 30px; font-size: 1.1em; border-radius: 4px; color: white; text-decoration: none; font-weight: bold; transition: background-color 0.2s;">
+                Parcourir le catalogue
+            </a>
+        </div>
     </div>
 
 </body>
-
 </html>

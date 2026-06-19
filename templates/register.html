@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Créer un compte</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1><a href="/">Magasin Informatique</a></h1>
+        <nav><a href="{{ url_for('login') }}">Connexion</a></nav>
+    </header>
+    <div class="container" style="max-width: 500px;">
+        <h2>Créer un compte</h2>
+        <form method="POST">
+            <label>Nom :</label>
+            <input type="text" name="nom" required style="width:100%; padding:8px; margin-bottom:10px;">
+            
+            <label>Prénom :</label>
+            <input type="text" name="prenom" required style="width:100%; padding:8px; margin-bottom:10px;">
+            
+            <label>Email :</label>
+            <input type="email" name="email" required style="width:100%; padding:8px; margin-bottom:10px;">
+            
+            <label>Mot de passe :</label>
+            <input type="password" name="password" required style="width:100%; padding:8px; margin-bottom:10px;">
+            
+            <label>Adresse (facultatif) :</label>
+            <input type="text" name="adresse" style="width:100%; padding:8px; margin-bottom:10px;">
+            
+            <label>Téléphone (facultatif) :</label>
+            <input type="text" name="telephone" style="width:100%; padding:8px; margin-bottom:15px;">
+            
+            <button type="submit" style="width: 100%;">Envoyer le code de validation</button>
+        </form>
+    </div>
+</body>
+</html>

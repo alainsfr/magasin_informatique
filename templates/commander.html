@@ -1,21 +1,73 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
+    <title>Mon Panier - Magasin Informatique</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <title>Erreur Stock</title>
 </head>
-
 <body>
-    <div class="commande-box">
-        <h1>Erreur : Stock insuffisant</h1>
-        <p>La quantité demandée dépasse le stock disponible.</p>
+    <header style="background:#2c3e50; padding:15px; color:white; display:flex; justify-content:space-between; align-items:center;">
+        <h1><a href="/" style="color: white; text-decoration: none;">Magasin Informatique</a></h1>
+        <nav>
+            <a href="{{ url_for('produits') }}" style="color:white; margin-right:15px; text-decoration:none;">Boutique</a>
+            <a href="{{ url_for('client_space') }}" style="color:white; margin-right:15px; text-decoration:none;">Mon Espace</a>
+            <a href="{{ url_for('logout') }}" style="color:white; text-decoration:none;">Déconnexion</a>
+        </nav>
+    </header>
 
-        <a href="/client/{{ id_client }}/commander">Retourner au formulaire</a>
-        <br>
-        <a href="/client/{{ id_client }}">Retour à mon espace client</a>
+    <div class="container">
+        <h2>Votre Panier</h2>
+        
+        <!-- Messages de notification (Flash) -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if items %}
+            <table style="width:100%; border-collapse: collapse; margin-top: 20px;">
+                <thead>
+                    <tr style="background-color: #2c3e50; color: white;">
+                        <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Produit</th>
+                        <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Prix Unitaire</th>
+                        <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Quantité</th>
+                        <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Sous-total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 12px; border: 1px solid #ddd;">{{ item.nom }}</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">{{ item.prix }} €</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">{{ item.quantite }}</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">{{ "%.2f"|format(item.subtotal) }} €</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            <div style="text-align: right; margin-top: 20px;">
+                <h3 style="font-size: 1.5em; color: #2c3e50;">Montant Total : {{ "%.2f"|format(total) }} €</h3>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; margin-top: 30px;">
+                <a href="{{ url_for('produits') }}" class="btn" style="background-color: #7f8c8d;">← Continuer mes achats</a>
+                
+                <form method="POST">
+                    <button type="submit" class="btn" style="background-color: #27ae60; padding: 12px 25px; font-size: 1.1em;">
+                        ✓ Valider et Commander
+                    </button>
+                </form>
+            </div>
+        {% else %}
+            <div style="text-align: center; padding: 40px 20px;">
+                <p style="font-size: 1.2em; color: #7f8c8d; margin-bottom: 20px;">Votre panier est actuellement vide.</p>
+                <a href="{{ url_for('produits') }}" class="btn">Parcourir les produits</a>
+            </div>
+        {% endif %}
     </div>
 </body>
-
 </html>

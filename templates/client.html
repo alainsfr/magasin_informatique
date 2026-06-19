@@ -1,22 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
 <head>
+    <meta charset="UTF-8">
+    <title>Espace Client</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<h2>Espace Client</h2>
-<a href="/">Se déconnecter</a>
-<h3>Mes produits achetés</h3>
-<table border="1">
-    <tr>
-        <th>Produit</th>
-        <th>Prix</th>
-        <th>Quantité</th>
-    </tr>
-    {% for p in produits %}
-    <tr>
-        <td>{{ p.nom }}</td>
-        <td>{{ p.prix }}</td>
-        <td>{{ p.quantite }}</td>
-    </tr>
-    {% endfor %}
-</table>
-<br>
-<a href="/client/{{ id_client }}/commander">Passer une nouvelle commande</a>
+<body>
+    <header>
+        <h1><a href="/">Magasin Informatique</a></h1>
+        <nav>
+            <a href="{{ url_for('produits') }}">Produits</a>
+            <a href="{{ url_for('commander') }}">Mon Panier</a>
+            <a href="{{ url_for('logout') }}">Déconnexion</a>
+        </nav>
+    </header>
+    <div class="container">
+        <h2>Bienvenue, {{ session['prenom'] }} {{ session['nom'] }}</h2>
+        <h3>Historique de vos commandes</h3>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if commandes %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Numéro de commande</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for commande in commandes %}
+                        <tr>
+                            <td>#{{ commande.id }}</td>
+                            <td>{{ commande.date_commande }}</td>
+                            <td>{{ commande.total }} €</td>
+                            <td>
+                                <span style="font-weight: bold; color: {% if commande.statut == 'Validée' %}green{% else %}orange{% endif %};">
+                                    {{ commande.statut }}
+                                </span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Vous n'avez pas encore passé de commande.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
